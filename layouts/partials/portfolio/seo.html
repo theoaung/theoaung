@@ -1,0 +1,20 @@
+﻿{{- $profile := hugo.Data.portfolio.profile -}}
+{{- $pageTitle := .Title | default site.Title -}}
+{{- $description := .Description | default .Summary | default $profile.tagline | default site.Title -}}
+{{- $personName := $profile.name | default site.Title -}}
+
+<title>{{ $pageTitle | plainify }}</title>
+<meta name="description" content="{{ $description | plainify | htmlEscape }}">
+<meta name="author" content="{{ $personName | htmlEscape }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{ .Permalink }}">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ $pageTitle | plainify | htmlEscape }}">
+<meta property="og:description" content="{{ $description | plainify | htmlEscape }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title | htmlEscape }}">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $pageTitle | plainify | htmlEscape }}">
+<meta name="twitter:description" content="{{ $description | plainify | htmlEscape }}">
