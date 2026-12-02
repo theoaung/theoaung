@@ -1,140 +1,181 @@
-{{ define "main" }}
+﻿{{ define "main" }}
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
-<a class="skip-link" href="#portfolio-content">Skip to main content</a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Theo Aung</a>
+    <button class="menu-toggle" type="button"
+      aria-label="Open navigation" aria-expanded="false"
+      aria-controls="primary-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-menu" class="primary-menu" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-<div class="pajero-profile" id="portfolio-content">
+<main id="main-content">
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="status">
+          <span class="status-dot"></span>
+          IT &amp; MANAGEMENT PROFESSIONAL
+        </p>
+        <h1>{{ site.Data.portfolio.profile.name | default "Theo Aung" }}</h1>
+        <p class="hero-role">
+          {{ site.Data.portfolio.profile.role | default "IT & Management Professional" }}
+        </p>
+        <p class="hero-description">
+          {{ site.Data.portfolio.profile.tagline | default "Bridging technology and management through practical thinking, strategic leadership, and continuous learning." }}
+        </p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#portfolio">Explore Portfolio <span>↗</span></a>
+          <a class="button-text" href="#contact">Contact</a>
+        </div>
+      </div>
 
-  <section class="reference-hero" id="top">
-    <div class="reference-hero-inner">
-      <p class="reference-status">
-        <span class="reference-dot"></span>
-        {{ hugo.Data.portfolio.profile.role }}
+      <div class="hero-visual" aria-label="Theo Aung portfolio visual">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="visual-card">
+          <div class="visual-topline">
+            <span class="visual-dot"></span>
+            <span>PROFILE / 001</span>
+          </div>
+          <div class="monogram">TA<span>.</span></div>
+          <div class="visual-divider"></div>
+          <p class="visual-name">THEO AUNG</p>
+          <p class="visual-caption">TECHNOLOGY <span>×</span> MANAGEMENT</p>
+          <div class="visual-bottom">
+            <span>STRATEGY</span>
+            <span>LEADERSHIP</span>
+            <span>DELIVERY</span>
+          </div>
+        </div>
+        <div class="floating-label label-top">IT PROFESSIONAL</div>
+        <div class="floating-label label-bottom">MANAGEMENT MINDSET</div>
+      </div>
+    </div>
+    <div class="hero-index"><span>01</span> / INTRODUCTION</div>
+  </section>
+
+  <section id="about" class="content-section">
+    <div class="section-heading">
+      <span class="section-number">01 / ABOUT</span>
+      <h2>Technology led by <em>clear thinking.</em></h2>
+    </div>
+    <div class="about-layout">
+      <p class="section-lead">
+        Bridging information technology and management through practical
+        experience, strategic thinking, and continuous learning.
       </p>
-
-      <h1>{{ hugo.Data.portfolio.profile.name }}</h1>
-
-      <p class="reference-role">
-        IT &amp; Management Professional
-      </p>
-
-      <p class="reference-lead">
-        {{ hugo.Data.portfolio.profile.tagline }}
-      </p>
-
-      <div class="reference-actions">
-        <a class="reference-button" href="#portfolio">Explore Portfolio</a>
-        <a class="reference-text-link" href="#contact">Contact</a>
+      <div class="section-copy">
+        <p>
+          I am an IT and management professional interested in connecting
+          technology, people, and business objectives.
+        </p>
+        <p>
+          My focus is on practical problem-solving, responsible leadership,
+          effective delivery, and building solutions that create value.
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="reference-section" id="about">
-    <div class="reference-heading">
-      <span>01 / INTRODUCTION</span>
-      <h2>About</h2>
-      <p>Professional profile</p>
-    </div>
-
-    <div class="reference-content">
-      <p>
-        An IT and management professional focused on the relationship
-        between technology, business, people, and organizational performance.
-      </p>
-      <p>
-        This portfolio presents professional interests, capabilities,
-        selected projects, and continuous learning.
+  <section id="portfolio" class="content-section section-alt">
+    <div class="section-heading">
+      <span class="section-number">02 / PORTFOLIO</span>
+      <h2>Selected areas of <em>work.</em></h2>
+      <p class="heading-description">
+        Technology, digital products, and management-focused work.
       </p>
     </div>
-  </section>
-
-  <section class="reference-section" id="portfolio">
-    <div class="reference-heading">
-      <span>02 / SELECTED WORK</span>
-      <h2>Portfolio</h2>
-      <p>Projects and initiatives</p>
-    </div>
-
-    <div class="reference-content" id="projects">
-      {{ partial "portfolio/projects.html" . }}
-    </div>
-  </section>
-
-  <section class="reference-section" id="services">
-    <div class="reference-heading">
-      <span>03 / WHAT I DO</span>
-      <h2>Services</h2>
-      <p>Professional focus</p>
-    </div>
-
-    <div class="reference-content">
-      <div class="reference-service">
-        <h3>Project and Program Management</h3>
-        <p>Planning, coordination, delivery, risk management, and reporting.</p>
-      </div>
-
-      <div class="reference-service">
-        <h3>IT Management</h3>
-        <p>Technology operations, governance, and service management.</p>
-      </div>
-
-      <div class="reference-service">
-        <h3>Technology Transformation</h3>
-        <p>Connecting technology capabilities with business objectives.</p>
-      </div>
-
-      <div class="reference-service">
-        <h3>Leadership and Team Development</h3>
-        <p>Supporting collaboration, accountability, and team performance.</p>
-      </div>
+    <div class="project-grid">
+      <article class="project-card project-featured">
+        <span class="project-index">01 — TECHNOLOGY</span>
+        <div class="project-art art-one"><span>IT</span></div>
+        <h3>Information Technology</h3>
+        <p>IT systems, infrastructure, technology operations, and practical problem-solving.</p>
+        <div class="project-tags"><span>IT</span><span>Infrastructure</span><span>Operations</span></div>
+      </article>
+      <article class="project-card">
+        <span class="project-index">02 — MANAGEMENT</span>
+        <div class="project-art art-two"><span>MG</span></div>
+        <h3>Management &amp; Leadership</h3>
+        <p>Strategic thinking, team leadership, project coordination, and business alignment.</p>
+        <div class="project-tags"><span>Leadership</span><span>Strategy</span><span>Delivery</span></div>
+      </article>
+      <article class="project-card">
+        <span class="project-index">03 — DIGITAL</span>
+        <div class="project-art art-three"><span>DX</span></div>
+        <h3>Digital Product Development</h3>
+        <p>Digital product concepts and user-focused technology solutions.</p>
+        <div class="project-tags"><span>Digital</span><span>Product</span><span>Innovation</span></div>
+      </article>
     </div>
   </section>
 
-  <section class="reference-section" id="skills">
-    <div class="reference-heading">
-      <span>04 / CAPABILITIES</span>
-      <h2>Skills</h2>
-      <p>Core competencies</p>
+  <section id="services" class="content-section">
+    <div class="section-heading">
+      <span class="section-number">03 / SERVICES</span>
+      <h2>Where technology meets <em>execution.</em></h2>
     </div>
+    <div class="service-grid">
+      <article><span>01</span><h3>IT Management</h3><p>Technology operations, infrastructure oversight, and service improvement.</p></article>
+      <article><span>02</span><h3>Project Management</h3><p>Planning, coordination, execution, and delivery-focused thinking.</p></article>
+      <article><span>03</span><h3>Technology Strategy</h3><p>Connecting technology decisions with organizational objectives.</p></article>
+      <article><span>04</span><h3>Leadership</h3><p>People, communication, collaboration, and continuous improvement.</p></article>
+    </div>
+  </section>
 
-    <div class="reference-content">
-      <div class="reference-skills">
-        {{ range hugo.Data.portfolio.skills.core }}
-          <span>{{ . }}</span>
+  <section id="skills" class="content-section section-alt">
+    <div class="section-heading">
+      <span class="section-number">04 / SKILLS</span>
+      <h2>Core areas of <em>expertise.</em></h2>
+    </div>
+    <div class="skills-layout">
+      <p class="section-lead">A combination of technical understanding and management capabilities.</p>
+      <div class="skill-list">
+        {{ range site.Data.portfolio.skills.core }}
+        <div class="skill-item"><span>{{ . }}</span><span class="skill-arrow">↗</span></div>
         {{ end }}
       </div>
     </div>
   </section>
 
-  <section class="reference-section" id="experience">
-    <div class="reference-heading">
-      <span>05 / BACKGROUND</span>
-      <h2>Experience</h2>
-      <p>Professional development</p>
+  <section id="experience" class="content-section">
+    <div class="section-heading">
+      <span class="section-number">05 / EXPERIENCE</span>
+      <h2>Experience, learning &amp; <em>growth.</em></h2>
     </div>
-
-    <div class="reference-content">
-      {{ partial "portfolio/experience.html" . }}
-      {{ partial "portfolio/education.html" . }}
-      {{ partial "portfolio/certifications.html" . }}
-    </div>
-  </section>
-
-  <section class="reference-section reference-contact" id="contact">
-    <div class="reference-heading">
-      <span>06 / GET IN TOUCH</span>
-      <h2>Contact</h2>
-      <p>Let's connect</p>
-    </div>
-
-    <div class="reference-content">
-      <p>
-        For professional inquiries, collaboration, and networking,
-        contact information will be published here.
-      </p>
-      <a class="reference-text-link" href="#top">Back to top ↑</a>
+    <div class="experience-note">
+      <div class="experience-symbol">+</div>
+      <div>
+        <h3>Professional Journey</h3>
+        <p>Professional experience, education, and certifications will be presented here as verified details are added.</p>
+      </div>
     </div>
   </section>
 
-</div>
+  <section id="contact" class="contact-section">
+    <span class="section-number">06 / CONTACT</span>
+    <h2>Let's start a <em>conversation.</em></h2>
+    <p>Interested in technology, management, or professional opportunities?</p>
+    <a class="button-primary" href="mailto:">Get in touch <span>↗</span></a>
+  </section>
+</main>
 
+<footer class="site-footer">
+  <a class="brand" href="#top">Theo Aung<span>.</span></a>
+  <p>IT &amp; MANAGEMENT PROFESSIONAL</p>
+  <a href="#top" class="back-top">BACK TO TOP ↑</a>
+  <small>© {{ now.Year }} Theo Aung. All rights reserved.</small>
+</footer>
 {{ end }}
