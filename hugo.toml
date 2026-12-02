@@ -1,4 +1,54 @@
-baseURL = "https://theoaung.pages.dev/"
-languageCode = "en-us"
-title = "Thet Aung | IT & Management Professional"
+﻿baseURL = "https://theoaung.pages.dev/"
+locale = "en-US"
+title = "Theo Aung | IT & Management Professional"
 theme = "PaperMod"
+
+enableRobotsTXT = true
+
+[params]
+  env = "production"
+  description = "Theo Aung - IT & Management Professional"
+  author = "Theo Aung"
+  defaultTheme = "light"
+  disableThemeToggle = true
+  ShowReadingTime = false
+  ShowShareButtons = false
+  ShowPostNavLinks = false
+  ShowBreadCrumbs = false
+  ShowCodeCopyButtons = false
+
+[[menu.main]]
+  name = "Home"
+  url = "/"
+  weight = 1
+
+[[menu.main]]
+  name = "About"
+  url = "/#about"
+  weight = 2
+
+[[menu.main]]
+  name = "Projects"
+  url = "/#projects"
+  weight = 3
+
+[[menu.main]]
+  name = "Services"
+  url = "/#services"
+  weight = 4
+
+[[menu.main]]
+  name = "Skills"
+  url = "/#skills"
+  weight = 5
+
+[[menu.main]]
+  name = "Experience"
+  url = "/#experience"
+  weight = 6
+
+[[menu.main]]
+  name = "Contact"
+  url = "/#contact"
+  weight = 7
+
