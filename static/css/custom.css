@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --portfolio-text: #252a32;
   --portfolio-muted: #707782;
   --portfolio-border: #e9ebef;
@@ -372,5 +372,210 @@ body {
 
     .portfolio-card {
         padding: 1.1rem;
+    }
+}
+
+
+/* BATCH 10: ACCESSIBILITY AND BOX MODEL */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    padding: 12px 18px;
+    background: #ffffff;
+    color: #111111;
+    border: 2px solid currentColor;
+    border-radius: 6px;
+    transform: translateY(-150%);
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skip-link {
+        transition: none;
+    }
+}
+
+
+/* BATCH 10: MOBILE RESPONSIVENESS REFINEMENT */
+
+/* Prevent content from creating horizontal overflow */
+html {
+    overflow-x: clip;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+}
+
+.main,
+.portfolio,
+.portfolio-section,
+.portfolio-content,
+.portfolio-subsection,
+.portfolio-card,
+.section-body {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Keep navigation links readable and easy to tap */
+#menu {
+    flex-wrap: wrap;
+}
+
+#menu a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 7px;
+    white-space: nowrap;
+}
+
+/* Prevent long text and links from breaking card layouts */
+.portfolio-card,
+.portfolio-card p,
+.portfolio-card a,
+.minimal-project,
+.section-body {
+    overflow-wrap: anywhere;
+}
+
+.portfolio-grid > * {
+    min-width: 0;
+}
+
+/* Comfortable touch targets */
+.profile-actions {
+    align-items: center;
+}
+
+.profile-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+}
+
+/* Tablet and smaller screens */
+@media (max-width: 700px) {
+    .main {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .nav {
+        max-width: 100%;
+    }
+
+    #menu {
+        column-gap: 4px;
+        row-gap: 2px;
+    }
+
+    .profile-hero {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .portfolio-section {
+        width: 100%;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portfolio-card {
+        width: 100%;
+    }
+
+    .profile-actions {
+        gap: 10px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .main {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .profile-hero {
+        padding: 42px 0 48px;
+    }
+
+    .profile-hero h1 {
+        font-size: clamp(32px, 9vw, 39px);
+        letter-spacing: -1.3px;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-intro {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .profile-actions {
+        gap: 9px;
+    }
+
+    .profile-button {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+
+    .portfolio-section {
+        padding: 30px 0;
+    }
+
+    .portfolio-card {
+        padding: 1rem;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    #menu a {
+        padding: 7px 5px;
+        font-size: 12px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
