@@ -294,3 +294,83 @@ body {
     height: 66px;
   }
 }
+
+/* BATCH 8 PROFESSIONAL CONTENT */
+
+.portfolio-content,
+.portfolio-subsection {
+    width: 100%;
+    margin: 0 auto 3rem;
+}
+
+.portfolio-section-heading {
+    margin-bottom: 1.5rem;
+}
+
+.portfolio-section-heading h2,
+.portfolio-subsection h2 {
+    margin-bottom: 0.5rem;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.portfolio-card {
+    min-width: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--entry);
+}
+
+.portfolio-card h3 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+}
+
+.portfolio-card p {
+    margin-bottom: 0.65rem;
+}
+
+.portfolio-meta {
+    font-size: 0.88rem;
+    opacity: 0.7;
+}
+
+.portfolio-empty {
+    padding: 1.25rem 0;
+    opacity: 0.7;
+}
+
+.portfolio-tags,
+.portfolio-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.portfolio-tags span {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.portfolio-links a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-card {
+        padding: 1.1rem;
+    }
+}

@@ -1,0 +1,27 @@
+﻿{{ $items := hugo.Data.professional.certifications }}
+<div class="portfolio-subsection">
+    <h2>Certifications</h2>
+
+    {{ if $items }}
+    <div class="portfolio-grid">
+        {{ range $items }}
+        <article class="portfolio-card">
+            <h3>{{ .title | default "Professional Certification" }}</h3>
+            {{ with .issuer }}<p><strong>Issuer:</strong> {{ . }}</p>{{ end }}
+            {{ with .issue_date }}<p class="portfolio-meta">Issued: {{ . }}</p>{{ end }}
+            {{ with .expiry_date }}<p class="portfolio-meta">Expires: {{ . }}</p>{{ end }}
+
+            {{ with .credential_url }}
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer">
+                Verify Credential
+            </a>
+            {{ end }}
+        </article>
+        {{ end }}
+    </div>
+    {{ else }}
+    <p class="portfolio-empty">
+        Verified certification details will appear here.
+    </p>
+    {{ end }}
+</div>

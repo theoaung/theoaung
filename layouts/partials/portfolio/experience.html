@@ -1,0 +1,35 @@
+﻿{{ $items := hugo.Data.professional.experience }}
+<div class="portfolio-content">
+    <div class="portfolio-section-heading">
+        <h2>Professional Experience</h2>
+        <p>Career history and professional contributions.</p>
+    </div>
+
+    {{ if $items }}
+    <div class="portfolio-grid">
+        {{ range $items }}
+        <article class="portfolio-card">
+            <h3>{{ .position | default .title | default "Professional Role" }}</h3>
+
+            {{ with .organization }}
+            <p><strong>{{ . }}</strong></p>
+            {{ end }}
+
+            {{ if or .start_date .end_date }}
+            <p class="portfolio-meta">
+                {{ .start_date }}{{ if and .start_date .end_date }} – {{ end }}{{ .end_date }}
+            </p>
+            {{ end }}
+
+            {{ with .location }}<p>{{ . }}</p>{{ end }}
+            {{ with .employment_type }}<p>{{ . }}</p>{{ end }}
+            {{ with .summary }}<p>{{ . }}</p>{{ end }}
+        </article>
+        {{ end }}
+    </div>
+    {{ else }}
+    <p class="portfolio-empty">
+        Professional experience details will be added after the information is verified.
+    </p>
+    {{ end }}
+</div>

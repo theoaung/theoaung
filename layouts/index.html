@@ -33,23 +33,8 @@
   </section>
 
   <section class="portfolio-section" id="projects">
-    <div class="section-heading">
-      <span>02 / SELECTED WORK</span>
-      <h2>Projects</h2>
-    </div>
-    <div class="section-body">
-      <div class="minimal-project">
-        <div>
-          <h3>Projects Portfolio</h3>
-          <p>
-            Selected projects and practical work will be published here
-            as they become available.
-          </p>
-        </div>
-        <span class="project-status">COMING SOON</span>
-      </div>
-    </div>
-  </section>
+{{ partial "portfolio/projects.html" . }}
+</section>
 
   <section class="portfolio-section" id="services">
     <div class="section-heading">
@@ -98,17 +83,10 @@
   </section>
 
   <section class="portfolio-section" id="experience">
-    <div class="section-heading">
-      <span>05 / PROFESSIONAL JOURNEY</span>
-      <h2>Experience &amp; Education</h2>
-    </div>
-    <div class="section-body">
-      <p>
-        Professional experience, education, and certifications will be
-        added here when the verified details are ready.
-      </p>
-    </div>
-  </section>
+{{ partial "portfolio/experience.html" . }}
+{{ partial "portfolio/education.html" . }}
+{{ partial "portfolio/certifications.html" . }}
+</section>
 
   <section class="portfolio-section contact-section" id="contact">
     <div class="section-heading">
@@ -125,5 +103,6 @@
 
 </main>
 {{ end }}
+
 
 

@@ -1,0 +1,50 @@
+﻿{{ $projects := hugo.Data.professional.projects }}
+<div class="portfolio-content">
+    <div class="portfolio-section-heading">
+        <h2>Selected Projects</h2>
+        <p>Professional projects and practical work.</p>
+    </div>
+
+    {{ if $projects }}
+    <div class="portfolio-grid">
+        {{ range $projects }}
+        <article class="portfolio-card">
+            {{ with .period }}<p class="portfolio-meta">{{ . }}</p>{{ end }}
+            <h3>{{ .title | default "Project" }}</h3>
+
+            {{ with .role }}
+            <p><strong>Role:</strong> {{ . }}</p>
+            {{ end }}
+
+            {{ with .organization }}
+            <p><strong>Organization:</strong> {{ . }}</p>
+            {{ end }}
+
+            {{ with .summary }}
+            <p>{{ . }}</p>
+            {{ end }}
+
+            {{ with .technologies }}
+            <div class="portfolio-tags">
+                {{ range . }}<span>{{ . }}</span>{{ end }}
+            </div>
+            {{ end }}
+
+            <div class="portfolio-links">
+                {{ with .project_url }}
+                <a href="{{ . }}" target="_blank" rel="noopener noreferrer">Project Details</a>
+                {{ end }}
+
+                {{ with .github_url }}
+                <a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                {{ end }}
+            </div>
+        </article>
+        {{ end }}
+    </div>
+    {{ else }}
+    <p class="portfolio-empty">
+        Project information will be published here as verified details become available.
+    </p>
+    {{ end }}
+</div>

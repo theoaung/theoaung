@@ -1,0 +1,26 @@
+﻿{{ $items := hugo.Data.professional.education }}
+<div class="portfolio-subsection">
+    <h2>Education</h2>
+
+    {{ if $items }}
+    <div class="portfolio-grid">
+        {{ range $items }}
+        <article class="portfolio-card">
+            <h3>{{ .qualification | default .title | default "Education" }}</h3>
+            {{ with .institution }}<p><strong>{{ . }}</strong></p>{{ end }}
+            {{ with .field_of_study }}<p>{{ . }}</p>{{ end }}
+            {{ with .location }}<p>{{ . }}</p>{{ end }}
+            {{ if or .start_date .end_date }}
+            <p class="portfolio-meta">
+                {{ .start_date }}{{ if and .start_date .end_date }} – {{ end }}{{ .end_date }}
+            </p>
+            {{ end }}
+        </article>
+        {{ end }}
+    </div>
+    {{ else }}
+    <p class="portfolio-empty">
+        Education details will be added when verified information is available.
+    </p>
+    {{ end }}
+</div>
