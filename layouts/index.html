@@ -3,10 +3,10 @@
 
   <section class="profile-hero" id="top">
     <div class="profile-mark" aria-label="Theo Aung initials">TA</div>
-    <p class="profile-eyebrow">{{ site.Data.portfolio.profile.role }}</p>
-    <h1>{{ site.Data.portfolio.profile.name }}</h1>
+    <p class="profile-eyebrow">{{ hugo.Data.portfolio.profile.role }}</p>
+    <h1>{{ hugo.Data.portfolio.profile.name }}</h1>
     <p class="profile-intro">
-      {{ site.Data.portfolio.profile.tagline }}
+      {{ hugo.Data.portfolio.profile.tagline }}
     </p>
     <div class="profile-actions">
       <a class="profile-button primary" href="#projects">Explore Projects</a>
@@ -90,7 +90,7 @@
     </div>
     <div class="section-body">
       <div class="skill-list">
-  {{ range site.Data.portfolio.skills.core }}
+  {{ range hugo.Data.portfolio.skills.core }}
   <span>{{ . }}</span>
   {{ end }}
 </div>
@@ -125,4 +125,5 @@
 
 </main>
 {{ end }}
+
 

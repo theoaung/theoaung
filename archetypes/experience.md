@@ -2,17 +2,22 @@
 title = "{{ replace .Name "-" " " | title }}"
 date = {{ .Date }}
 draft = true
-company = ""
-role = ""
-startDate = ""
-endDate = ""
+organization = ""
+position = ""
 location = ""
+start_date = ""
+end_date = ""
+employment_type = ""
 +++
 
-## Responsibilities
+## Role Overview
 
-Describe your responsibilities.
+Describe the position and organization.
 
-## Achievements
+## Key Responsibilities
 
-Add verified achievements and measurable results.
+Describe verified responsibilities and achievements.
+
+## Key Contributions
+
+Add specific examples and measurable results.

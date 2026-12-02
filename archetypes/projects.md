@@ -4,23 +4,25 @@ date = {{ .Date }}
 draft = true
 summary = ""
 role = ""
+organization = ""
+period = ""
 technologies = []
-github = ""
-demo = ""
+project_url = ""
+github_url = ""
 +++
 
-## Overview
+## Project Overview
 
-Describe the project and the problem it addresses.
+Describe the project, its purpose, and the problem it addresses.
 
-## My Contribution
+## Responsibilities
 
-Describe your role and responsibilities.
-
-## Technologies
-
-List the technologies used.
+Describe your verified contributions and responsibilities.
 
 ## Results
 
-Describe verified outcomes and achievements.
+Add measurable outcomes when available.
+
+## Technologies
+
+List the technologies actually used.
