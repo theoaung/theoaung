@@ -3,11 +3,10 @@
 
   <section class="profile-hero" id="top">
     <div class="profile-mark" aria-label="Theo Aung initials">TA</div>
-    <p class="profile-eyebrow">IT &amp; MANAGEMENT PROFESSIONAL</p>
-    <h1>Theo Aung</h1>
+    <p class="profile-eyebrow">{{ site.Data.portfolio.profile.role }}</p>
+    <h1>{{ site.Data.portfolio.profile.name }}</h1>
     <p class="profile-intro">
-      Bridging technology and management through practical thinking,
-      strategic leadership, and continuous learning.
+      {{ site.Data.portfolio.profile.tagline }}
     </p>
     <div class="profile-actions">
       <a class="profile-button primary" href="#projects">Explore Projects</a>
@@ -91,13 +90,10 @@
     </div>
     <div class="section-body">
       <div class="skill-list">
-        <span>Information Technology</span>
-        <span>IT Management</span>
-        <span>Leadership</span>
-        <span>Project Management</span>
-        <span>Cybersecurity</span>
-        <span>Business Strategy</span>
-      </div>
+  {{ range site.Data.portfolio.skills.core }}
+  <span>{{ . }}</span>
+  {{ end }}
+</div>
     </div>
   </section>
 
@@ -129,3 +125,4 @@
 
 </main>
 {{ end }}
+
