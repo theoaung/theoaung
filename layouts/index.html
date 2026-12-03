@@ -1,181 +1,115 @@
-﻿{{ define "main" }}
-<a class="skip-link" href="#main-content">Skip to main content</a>
-
-<header class="site-nav">
-  <div class="nav-inner">
-    <a class="brand" href="#top">Theo Aung</a>
-    <button class="menu-toggle" type="button"
-      aria-label="Open navigation" aria-expanded="false"
-      aria-controls="primary-menu">
-      <span></span><span></span><span></span>
-    </button>
-    <nav id="primary-menu" class="primary-menu" aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#services">Services</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
+{{ $d := site.Data.site }}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $d.name }} | {{ $d.role }}</title>
+<meta name="description" content="{{ $d.tagline }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&family=Noto+Sans+Myanmar:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+</head>
+<body id="top">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">{{ $d.name }}</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<main id="main-content">
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <p class="status">
-          <span class="status-dot"></span>
-          IT &amp; MANAGEMENT PROFESSIONAL
-        </p>
-        <h1>{{ site.Data.portfolio.profile.name | default "Theo Aung" }}</h1>
-        <p class="hero-role">
-          {{ site.Data.portfolio.profile.role | default "IT & Management Professional" }}
-        </p>
-        <p class="hero-description">
-          {{ site.Data.portfolio.profile.tagline | default "Bridging technology and management through practical thinking, strategic leadership, and continuous learning." }}
-        </p>
-        <div class="hero-actions">
-          <a class="button-primary" href="#portfolio">Explore Portfolio <span>↗</span></a>
-          <a class="button-text" href="#contact">Contact</a>
-        </div>
-      </div>
+<main>
+<section class="hero wrap">
+  <div>
+    <p class="status"><span class="dot"></span>{{ $d.status }}{{ with $d.location }}, {{ . }}{{ end }}</p>
+    <h1>{{ $d.name }}</h1>
+    <p class="role">{{ $d.role }}</p>
+    <p class="lead">{{ $d.tagline }}</p>
+    <p class="actions">
+      <a class="btn" href="mailto:{{ $d.email }}">Email me</a>
+      <a href="{{ $d.linkedin }}">LinkedIn</a>
+      <a href="{{ $d.github }}">GitHub</a>
+      {{ with $d.cv }}<a href="{{ . | relURL }}">Download CV</a>{{ end }}
+    </p>
+  </div>
+  {{ with $d.photo }}<img class="photo" src="{{ . | relURL }}" alt="{{ $d.name }}">{{ end }}
+</section>
 
-      <div class="hero-visual" aria-label="Theo Aung portfolio visual">
-        <div class="visual-orbit orbit-one"></div>
-        <div class="visual-orbit orbit-two"></div>
-        <div class="visual-card">
-          <div class="visual-topline">
-            <span class="visual-dot"></span>
-            <span>PROFILE / 001</span>
-          </div>
-          <div class="monogram">TA<span>.</span></div>
-          <div class="visual-divider"></div>
-          <p class="visual-name">THEO AUNG</p>
-          <p class="visual-caption">TECHNOLOGY <span>×</span> MANAGEMENT</p>
-          <div class="visual-bottom">
-            <span>STRATEGY</span>
-            <span>LEADERSHIP</span>
-            <span>DELIVERY</span>
-          </div>
-        </div>
-        <div class="floating-label label-top">IT PROFESSIONAL</div>
-        <div class="floating-label label-bottom">MANAGEMENT MINDSET</div>
-      </div>
-    </div>
-    <div class="hero-index"><span>01</span> / INTRODUCTION</div>
-  </section>
+<section id="about" class="wrap block">
+  <h2>About</h2>
+  <p class="sub">{{ $d.about.heading }}</p>
+  <div class="prose">{{ range $d.about.text }}<p>{{ . }}</p>{{ end }}</div>
+</section>
 
-  <section id="about" class="content-section">
-    <div class="section-heading">
-      <span class="section-number">01 / ABOUT</span>
-      <h2>Technology led by <em>clear thinking.</em></h2>
-    </div>
-    <div class="about-layout">
-      <p class="section-lead">
-        Bridging information technology and management through practical
-        experience, strategic thinking, and continuous learning.
-      </p>
-      <div class="section-copy">
-        <p>
-          I am an IT and management professional interested in connecting
-          technology, people, and business objectives.
-        </p>
-        <p>
-          My focus is on practical problem-solving, responsible leadership,
-          effective delivery, and building solutions that create value.
-        </p>
-      </div>
-    </div>
-  </section>
+<section id="portfolio" class="wrap block">
+  <h2>Portfolio</h2>
+  <p class="sub">{{ $d.portfolio.heading }}</p>
+  <div class="grid">
+    {{ range $d.portfolio.items }}
+    <article class="card">
+      {{ with .image }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
+      <h3>{{ .title }}</h3>
+      <p>{{ .text }}</p>
+      <p class="tags">{{ range .tags }}<span>{{ . }}</span>{{ end }}</p>
+      {{ with .url }}<a href="{{ . }}">View project</a>{{ end }}
+    </article>
+    {{ end }}
+  </div>
+</section>
 
-  <section id="portfolio" class="content-section section-alt">
-    <div class="section-heading">
-      <span class="section-number">02 / PORTFOLIO</span>
-      <h2>Selected areas of <em>work.</em></h2>
-      <p class="heading-description">
-        Technology, digital products, and management-focused work.
-      </p>
-    </div>
-    <div class="project-grid">
-      <article class="project-card project-featured">
-        <span class="project-index">01 — TECHNOLOGY</span>
-        <div class="project-art art-one"><span>IT</span></div>
-        <h3>Information Technology</h3>
-        <p>IT systems, infrastructure, technology operations, and practical problem-solving.</p>
-        <div class="project-tags"><span>IT</span><span>Infrastructure</span><span>Operations</span></div>
-      </article>
-      <article class="project-card">
-        <span class="project-index">02 — MANAGEMENT</span>
-        <div class="project-art art-two"><span>MG</span></div>
-        <h3>Management &amp; Leadership</h3>
-        <p>Strategic thinking, team leadership, project coordination, and business alignment.</p>
-        <div class="project-tags"><span>Leadership</span><span>Strategy</span><span>Delivery</span></div>
-      </article>
-      <article class="project-card">
-        <span class="project-index">03 — DIGITAL</span>
-        <div class="project-art art-three"><span>DX</span></div>
-        <h3>Digital Product Development</h3>
-        <p>Digital product concepts and user-focused technology solutions.</p>
-        <div class="project-tags"><span>Digital</span><span>Product</span><span>Innovation</span></div>
-      </article>
-    </div>
-  </section>
+<section id="services" class="wrap block">
+  <h2>Services</h2>
+  <p class="sub">{{ $d.services.heading }}</p>
+  <div class="services">
+    {{ range $d.services.items }}<div><h3>{{ .title }}</h3><p>{{ .text }}</p></div>{{ end }}
+  </div>
+</section>
 
-  <section id="services" class="content-section">
-    <div class="section-heading">
-      <span class="section-number">03 / SERVICES</span>
-      <h2>Where technology meets <em>execution.</em></h2>
-    </div>
-    <div class="service-grid">
-      <article><span>01</span><h3>IT Management</h3><p>Technology operations, infrastructure oversight, and service improvement.</p></article>
-      <article><span>02</span><h3>Project Management</h3><p>Planning, coordination, execution, and delivery-focused thinking.</p></article>
-      <article><span>03</span><h3>Technology Strategy</h3><p>Connecting technology decisions with organizational objectives.</p></article>
-      <article><span>04</span><h3>Leadership</h3><p>People, communication, collaboration, and continuous improvement.</p></article>
-    </div>
-  </section>
+<section id="skills" class="wrap block">
+  <h2>Skills</h2>
+  <p class="sub">{{ $d.skills.heading }}</p>
+  <ul class="skills">
+    {{ range $d.skills.items }}
+    <li>
+      <div class="srow"><strong>{{ .name }}</strong><span>{{ .label }}, {{ .years }}</span></div>
+      <div class="bar" role="img" aria-label="{{ .name }}: {{ .level }} percent"><i style="width:{{ .level }}%"></i></div>
+    </li>
+    {{ end }}
+  </ul>
+</section>
 
-  <section id="skills" class="content-section section-alt">
-    <div class="section-heading">
-      <span class="section-number">04 / SKILLS</span>
-      <h2>Core areas of <em>expertise.</em></h2>
-    </div>
-    <div class="skills-layout">
-      <p class="section-lead">A combination of technical understanding and management capabilities.</p>
-      <div class="skill-list">
-        {{ range site.Data.portfolio.skills.core }}
-        <div class="skill-item"><span>{{ . }}</span><span class="skill-arrow">↗</span></div>
-        {{ end }}
-      </div>
-    </div>
-  </section>
-
-  <section id="experience" class="content-section">
-    <div class="section-heading">
-      <span class="section-number">05 / EXPERIENCE</span>
-      <h2>Experience, learning &amp; <em>growth.</em></h2>
-    </div>
-    <div class="experience-note">
-      <div class="experience-symbol">+</div>
+<section id="experience" class="wrap block">
+  <h2>Experience</h2>
+  <p class="sub">{{ $d.experience.heading }}</p>
+  {{ range $d.experience.groups }}
+  <h3 class="group">{{ .title }}</h3>
+  <ol class="timeline">
+    {{ range .items }}
+    <li>
+      <time>{{ .year }}</time>
       <div>
-        <h3>Professional Journey</h3>
-        <p>Professional experience, education, and certifications will be presented here as verified details are added.</p>
+        <h4>{{ .title }}</h4>
+        <p class="org">{{ if .url }}<a href="{{ .url }}">{{ .org }}</a>{{ else }}{{ .org }}{{ end }}</p>
+        {{ with .points }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
       </div>
-    </div>
-  </section>
+    </li>
+    {{ end }}
+  </ol>
+  {{ end }}
+</section>
 
-  <section id="contact" class="contact-section">
-    <span class="section-number">06 / CONTACT</span>
-    <h2>Let's start a <em>conversation.</em></h2>
-    <p>Interested in technology, management, or professional opportunities?</p>
-    <a class="button-primary" href="mailto:">Get in touch <span>↗</span></a>
-  </section>
+<section id="contact" class="wrap block contact">
+  <h2>Contact</h2>
+  <p class="sub">{{ $d.contact.heading }}</p>
+  <p>{{ $d.contact.text }}</p>
+  <p class="actions"><a class="btn" href="mailto:{{ $d.email }}">{{ $d.email }}</a><a href="{{ $d.linkedin }}">LinkedIn</a><a href="{{ $d.github }}">GitHub</a></p>
+</section>
 </main>
 
-<footer class="site-footer">
-  <a class="brand" href="#top">Theo Aung<span>.</span></a>
-  <p>IT &amp; MANAGEMENT PROFESSIONAL</p>
-  <a href="#top" class="back-top">BACK TO TOP ↑</a>
-  <small>© {{ now.Year }} Theo Aung. All rights reserved.</small>
-</footer>
-{{ end }}
+<footer class="wrap foot">&copy; {{ now.Year }} {{ $d.name }}</footer>
+<script src="{{ "js/main.js" | relURL }}"></script>
+</body>
+</html>

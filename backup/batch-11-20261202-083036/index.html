@@ -1,0 +1,106 @@
+{{ define "main" }}
+<a class="skip-link" href="#portfolio-content">Skip to main content</a>
+<div class="portfolio" id="portfolio-content">
+
+  <section class="profile-hero" id="top">
+    <div class="profile-mark" aria-label="Theo Aung initials">TA</div>
+    <p class="profile-eyebrow">{{ hugo.Data.portfolio.profile.role }}</p>
+    <h1>{{ hugo.Data.portfolio.profile.name }}</h1>
+    <p class="profile-intro">
+      {{ hugo.Data.portfolio.profile.tagline }}
+    </p>
+    <div class="profile-actions">
+      <a class="profile-button primary" href="#projects">Explore Projects</a>
+      <a class="profile-button secondary" href="#about">About Me</a>
+    </div>
+  </section>
+
+  <section class="portfolio-section" id="about">
+    <div class="section-heading">
+      <span>01 / INTRODUCTION</span>
+      <h2>About Me</h2>
+    </div>
+    <div class="section-body">
+      <p>
+        I am an IT and Management professional interested in the
+        intersection of technology, business, people, and organizational
+        performance.
+      </p>
+      <p>
+        This website brings together my professional interests, selected
+        projects, skills, and ongoing development.
+      </p>
+    </div>
+  </section>
+
+  <section class="portfolio-section" id="projects">
+{{ partial "portfolio/projects.html" . }}
+</section>
+
+  <section class="portfolio-section" id="services">
+    <div class="section-heading">
+      <span>03 / WHAT I FOCUS ON</span>
+      <h2>Professional Focus</h2>
+    </div>
+    <div class="section-body">
+      <div class="focus-list">
+        <article>
+          <span>01</span>
+          <div>
+            <h3>IT Management</h3>
+            <p>Technology operations, governance, and service management.</p>
+          </div>
+        </article>
+        <article>
+          <span>02</span>
+          <div>
+            <h3>Project Management</h3>
+            <p>Planning, coordination, delivery, and continuous improvement.</p>
+          </div>
+        </article>
+        <article>
+          <span>03</span>
+          <div>
+            <h3>Business &amp; Technology</h3>
+            <p>Connecting technical capabilities with business objectives.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio-section" id="skills">
+    <div class="section-heading">
+      <span>04 / CAPABILITIES</span>
+      <h2>Skills &amp; Interests</h2>
+    </div>
+    <div class="section-body">
+      <div class="skill-list">
+  {{ range hugo.Data.portfolio.skills.core }}
+  <span>{{ . }}</span>
+  {{ end }}
+</div>
+    </div>
+  </section>
+
+  <section class="portfolio-section" id="experience">
+{{ partial "portfolio/experience.html" . }}
+{{ partial "portfolio/education.html" . }}
+{{ partial "portfolio/certifications.html" . }}
+</section>
+
+  <section class="portfolio-section contact-section" id="contact">
+    <div class="section-heading">
+      <span>06 / GET IN TOUCH</span>
+      <h2>Contact</h2>
+    </div>
+    <div class="section-body">
+      <p>
+        Interested in professional collaboration or exchanging ideas?
+        Contact information and professional links will be added here.
+      </p>
+    </div>
+  </section>
+
+</div>
+{{ end }}
