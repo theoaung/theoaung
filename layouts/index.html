@@ -54,7 +54,8 @@
       <h3>{{ .title }}</h3>
       <p>{{ .text }}</p>
       <p class="tags">{{ range .tags }}<span>{{ . }}</span>{{ end }}</p>
-      {{ with .url }}<a href="{{ . }}">View project</a>{{ end }}
+      {{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">View project</a>{{ end }}
+      {{ with .github }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
     </article>
     {{ end }}
   </div>

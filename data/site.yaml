@@ -19,6 +19,12 @@ about:
 portfolio:
   heading: "Selected projects"
   items:
+    - title: "CDCM – Career Development Center Myanmar Master Plan"
+      text: "Since 2021: NGO master plan for a career development organization, covering governance, programs, mentorship and employer partnerships, with a bilingual public website."
+      tags: ["Strategic Planning", "Governance", "Program Design", "Website"]
+      url: "https://cdcm-website.pages.dev"
+      github: "https://github.com/CDC-Myanmar/cdcm-website"
+      image: ""
     - title: "IG4MM"
       text: "One or two sentences: the problem, your role and the result, with real numbers."
       tags: ["Delivery", "Cloud", "Budget"]
