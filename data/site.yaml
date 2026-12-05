@@ -4,7 +4,7 @@ role: "IT Project Manager"
 status: "Open to new roles"
 location: "City, Country"
 tagline: "I deliver technology projects on time, on budget and with results the business can measure."
-email: "theo@gmail.com"
+email: "theoeffort@gmail.com"
 linkedin: "https://www.linkedin.com/in/your-profile"
 github: "https://github.com/theoaung"
 cv: ""        # ဥပမာ "cv.pdf" (ဖိုင်ကို static ထဲ ထည့်ပါ)
@@ -21,13 +21,13 @@ portfolio:
   items:
     - title: "CDCM – Career Development Center Myanmar Master Plan"
       text: "Since 2021: NGO master plan for a career development organization, covering governance, programs, mentorship and employer partnerships, with a bilingual public website."
-      tags: ["Strategic Planning", "Governance", "Program Design", "Website"]
+      tags: ["Strategic Planning", "Governance", "Program Design", "NGO Phase", "Website"]
       url: "https://cdcm-website.pages.dev"
       github: "https://github.com/CDC-Myanmar/cdcm-website"
       image: ""
     - title: "IG4MM"
-      text: "One or two sentences: the problem, your role and the result, with real numbers."
-      tags: ["Delivery", "Cloud", "Budget"]
+      text: "Since 2024: Cambridge Syllabus IGCSE Training System Project."
+      tags: ["Delivery", "Cloud", "Budget" ,"Training System" ]
       url: "https://github.com/theoaung"
       image: ""
     - title: "Another project"
@@ -64,10 +64,11 @@ experience:
         - { year: "20XX - Now", title: "Job title", org: "Company name", url: "", points: ["Led a team of X people.", "Cut costs by X% through Y.", "Delivered Z on schedule."] }
     - title: "Education"
       items:
-        - { year: "20XX - 20XX", title: "Degree name", org: "University name", url: "", points: [] }
+        - { year: "2018 - 2022", title: "Master of Business Administration", org: "Yangon Institute of Economics", url: "https://yueco.edu.mm/", points: [] }
+        - { year: "1998 - 2003", title: "Bechalor of Enginnering", org: "Government Techonological University", url: "", points: [] }
     - title: "Certifications"
       items:
-        - { year: "20XX", title: "PMP / ITIL / other", org: "Issuer", url: "", points: [] }
+        - { year: "2007", title: "PMP / ITIL / other", org: "Issuer", url: "", points: [] }
 
 contact:
   heading: "Let's talk"
