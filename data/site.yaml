@@ -25,6 +25,11 @@ portfolio:
       url: "https://cdcm-website.pages.dev"
       github: "https://github.com/CDC-Myanmar/cdcm-website"
       image: ""
+    - title: "MM Uni Guide Mobile App – University Admission Bilingual Mobile App"
+      text: "Since 2020: Flutter Android app (Beta) that helps Grade 12 graduates match their matriculation marks to universities, with 175 institutions, degree and subject search, ranked shortlist and a bilingual (English/မြန်မာ) interface."
+      tags: ["Mobile App", "Flutter", "Data Engineering", "Bilingual UX", "Education"]
+      github: "https://github.com/theoaung/MM-Uni-Guide"
+      image: ""
     - title: "IG4MM"
       text: "Since 2024: Cambridge Syllabus IGCSE Training System Project."
       tags: ["Delivery", "Cloud", "Budget" ,"Training System" ]
